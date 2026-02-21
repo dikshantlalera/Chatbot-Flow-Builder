@@ -4,3 +4,13 @@ dist
 server/public
 vite.config.ts.*
 *.tar.gz
+.env
+*.log
+postgres-data/
+.local/
+client/replit_integrations/
+server/replit_integrations/
+query
+postgres.log
+server.log
+installer/
