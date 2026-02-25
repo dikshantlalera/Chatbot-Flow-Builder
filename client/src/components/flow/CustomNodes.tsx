@@ -4,7 +4,7 @@ import {
   MessageSquare, HelpCircle, List, Image, Mic, Video, FileText,
   Settings, Bell, BellOff, Tag, Lightbulb, Users, UserPlus, Bot,
   MessageCircle, LayoutGrid, Clock, ArrowRightLeft, Webhook,
-  FileSpreadsheet, Grid3X3, ShoppingCart, Pencil, Trash2, Scissors, Brain
+  FileSpreadsheet, Grid3X3, ShoppingCart, Pencil, Trash2, Scissors, Brain, Zap
 } from 'lucide-react';
 import useFlowStore from './store';
 import { WhatsAppMessagePreview } from '../whatsapp-flows/WhatsAppMessagePreview';
@@ -650,6 +650,26 @@ export const LLMNode = memo(({ data, selected, id }: NodeProps) => (
           <span className="font-medium text-slate-700">{data.maxTokens}</span>
         </div>
       )}
+    </div>
+  </NodeWrapper>
+));
+
+// --- Keyword Trigger Node ---
+export const KeywordTriggerNode = memo(({ data, selected, id }: NodeProps) => (
+  <NodeWrapper selected={selected} id={id} color="bg-emerald-600" icon={Zap} title="Keyword Trigger">
+    <div className="p-4 space-y-2">
+      <div className="text-xs font-medium text-slate-500 uppercase tracking-wider">Keywords</div>
+      <div className="flex flex-wrap gap-1">
+        {data.keywords && data.keywords.length > 0 ? (
+          data.keywords.map((kw: string, i: number) => (
+            <span key={i} className="text-xs bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full border border-emerald-200">
+              {kw}
+            </span>
+          ))
+        ) : (
+          <span className="text-xs text-slate-400 italic">No keywords configured</span>
+        )}
+      </div>
     </div>
   </NodeWrapper>
 ));

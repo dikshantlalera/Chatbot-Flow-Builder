@@ -1,6 +1,6 @@
 import React from 'react';
 import useFlowStore from '../flow/store';
-import { X, MessageSquare, Trash2, Mic, Image, Video, FileText, Plus, MoreHorizontal, RefreshCcw, Check, ChevronsUpDown, Search, LayoutGrid, Eye } from 'lucide-react';
+import { X, MessageSquare, Trash2, Mic, Image, Video, FileText, Plus, MoreHorizontal, RefreshCcw, Check, ChevronsUpDown, Search, LayoutGrid, Eye, Zap } from 'lucide-react';
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
@@ -274,6 +274,76 @@ export function PropertiesPanel() {
           <Label className="text-xs text-slate-500 uppercase">Node ID</Label>
           <div className="text-xs font-mono bg-slate-100 p-2 rounded text-slate-600">{selectedNode.id}</div>
         </div>
+
+
+        {/* --- Keyword Trigger Properties --- */}
+        {selectedNode.type === 'keywordTrigger' && (
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <Label className="text-base font-semibold">Keyword Trigger</Label>
+              <Zap className="w-5 h-5 text-emerald-500" />
+            </div>
+
+            <div className="space-y-4">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <Label className="text-sm font-medium text-slate-700">Keywords</Label>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="h-7 text-xs"
+                    onClick={() => {
+                      const currentKeywords = selectedNode.data.keywords || [];
+                      handleChange('keywords', [...currentKeywords, '']);
+                    }}
+                  >
+                    <Plus className="w-3 h-3 mr-1" /> Add
+                  </Button>
+                </div>
+
+                <div className="space-y-2">
+                  {(selectedNode.data.keywords || []).map((kw: string, idx: number) => (
+                    <div key={idx} className="flex gap-2 animate-in fade-in slide-in-from-top-1 duration-200">
+                      <Input
+                        value={kw}
+                        placeholder="e.g. hello, start, info"
+                        onChange={(e) => {
+                          const newKws = [...selectedNode.data.keywords];
+                          newKws[idx] = e.target.value;
+                          handleChange('keywords', newKws);
+                        }}
+                        className="h-9 bg-white border-slate-200"
+                      />
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-9 w-9 text-slate-400 hover:text-red-500"
+                        onClick={() => {
+                          const newKws = [...selectedNode.data.keywords];
+                          newKws.splice(idx, 1);
+                          handleChange('keywords', newKws);
+                        }}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  ))}
+                  {(!selectedNode.data.keywords || selectedNode.data.keywords.length === 0) && (
+                    <div className="text-sm text-slate-400 italic text-center py-4 bg-slate-50 rounded border border-dashed border-slate-200">
+                      Add keywords to trigger this flow
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-slate-100">
+                <p className="text-xs text-slate-500 leading-relaxed italic">
+                  Tip: Keywords are case-insensitive. If a user message contains any of these keywords, this flow will start automatically.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* --- Send Message Properties --- */}
         {selectedNode.type === 'sendMessage' && (

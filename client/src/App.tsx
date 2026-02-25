@@ -22,10 +22,6 @@ function Router() {
       <Route path="/whatsapp-flows" component={WhatsAppFlowsPage} />
       <Route path="/whatsapp-flows/:id" component={WhatsAppFlowBuilder} />
 
-      {/* For demo purposes, redirect all sidebar links to builder or 404 */}
-      <Route path="/dashboard" component={() => <Redirect to="/flows" />} />
-      <Route path="/audience" component={() => <Redirect to="/flows" />} />
-
       <Route component={NotFound} />
     </Switch>
   );

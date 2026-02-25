@@ -4,8 +4,6 @@ import { storage } from "./storage";
 import { api } from "@shared/routes";
 import { z } from "zod";
 
-
-import { seedDatabase } from "./seed";
 import { registerGoogleRoutes } from "./google_auth";
 import { registerWhatsAppFlowRoutes } from "./whatsapp_flows";
 import { registerWhatsAppRoutes } from "./whatsapp";
@@ -24,8 +22,6 @@ export async function registerRoutes(
   // Register WhatsApp Cloud API + Flows API proxy routes
   registerWhatsAppRoutes(app);
 
-  // Seed default data
-  await seedDatabase();
 
   app.get(api.flows.list.path, async (req, res) => {
     const flows = await storage.getFlows();

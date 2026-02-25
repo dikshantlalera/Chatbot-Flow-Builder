@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import {
   MessageSquare, HelpCircle, List, Wand2, Sparkles, Search, Bot,
   Settings, Bell, BellOff, Tag, Lightbulb, Users, UserPlus, MessageCircle,
-  LayoutGrid, Clock, ArrowRightLeft, Webhook, FileSpreadsheet, Grid3X3, ShoppingCart, Brain
+  LayoutGrid, Clock, ArrowRightLeft, Webhook, FileSpreadsheet, Grid3X3, ShoppingCart, Brain, Zap
 } from 'lucide-react';
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -330,6 +330,9 @@ export function Palette() {
           </div>
           <div className="text-xs text-slate-400 italic">
             Flow starts automatically on new message
+          </div>
+          <div className="grid gap-3 pt-2">
+            <DraggableItem type="keywordTrigger" icon={Zap} label="Keyword Trigger" desc="Starts on keyword match" color="green" />
           </div>
         </div>
 

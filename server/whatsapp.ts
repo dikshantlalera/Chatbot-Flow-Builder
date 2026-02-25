@@ -169,6 +169,17 @@ async function executeFlow(
     const data = currentNode.data || {};
 
     switch (currentNode.type) {
+        case "keywordTrigger": {
+            const next = getNextNode(currentNode.id);
+            if (next) {
+                await storage.upsertContact(phone, { currentNodeId: next.id, variables });
+                await executeFlow(phone, flowId, next.id, variables, "");
+            } else {
+                await storage.upsertContact(phone, { currentNodeId: null, currentFlowId: null, variables });
+            }
+            break;
+        }
+
         case "sendMessage": {
             const msg = interpolate(data.message || "", variables);
             await sendWhatsAppMessage(phone, msg);
@@ -525,8 +536,35 @@ export function registerWhatsAppRoutes(app: Express) {
                 return;
             }
 
-            // Otherwise: start the first published flow
+            // --- Keyword Trigger Logic ---
+            // Scan all flows for keywordTrigger nodes that match the incoming text
             const flows = await storage.getFlows();
+            for (const f of flows) {
+                const nodes = f.nodes || [];
+                const triggerNode = nodes.find((n: any) =>
+                    n.type === 'keywordTrigger' &&
+                    Array.isArray(n.data?.keywords) &&
+                    n.data.keywords.some((kw: string) =>
+                        kw.trim() && incomingText.toLowerCase().includes(kw.trim().toLowerCase())
+                    )
+                );
+
+                if (triggerNode) {
+                    console.log(`[WhatsApp] Keyword trigger matched in flow "${f.name}" (${f.id})`);
+                    await storage.upsertContact(phone, {
+                        currentFlowId: f.id,
+                        currentNodeId: triggerNode.id,
+                        variables: {},
+                        name: contactName // Ensure name is saved
+                    });
+
+                    // Start execution from the trigger node
+                    await executeFlow(phone, f.id, triggerNode.id, {}, incomingText);
+                    return;
+                }
+            }
+
+            // Otherwise: start the first published flow
             if (!flows.length) {
                 await sendWhatsAppMessage(phone, "No flows are configured yet.");
                 return;

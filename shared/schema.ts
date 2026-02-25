@@ -82,5 +82,3 @@ export const insertWhatsAppContactSchema = createInsertSchema(whatsappContacts).
 export type WhatsAppContact = typeof whatsappContacts.$inferSelect;
 export type InsertWhatsAppContact = z.infer<typeof insertWhatsAppContactSchema>;
 
-// Re-export chat models for AI integration
-export * from "./models/chat";

@@ -16,7 +16,7 @@ import {
   SetTagsNode, AssignTeamNode, AssignUserNode, TriggerChatbotNode,
   UpdateChatStatusNode, TemplateNode, TimeDelayNode, WhatsAppFlowsNode,
   WebhookNode, GoogleSpreadsheetNode, SetsNode, ProductNode, TriggerWhatsAppFlowNode,
-  LLMNode
+  LLMNode, KeywordTriggerNode
 } from '@/components/flow/CustomNodes';
 import CustomEdge from '@/components/flow/CustomEdge';
 import { Undo, Redo, Save, ChevronLeft, PlayCircle, Loader2 } from 'lucide-react';
@@ -50,7 +50,8 @@ const nodeTypes = {
   sets: SetsNode,
   product: ProductNode,
   triggerWhatsAppFlow: TriggerWhatsAppFlowNode,
-  llm: LLMNode
+  llm: LLMNode,
+  keywordTrigger: KeywordTriggerNode
 };
 
 const edgeTypes = {
